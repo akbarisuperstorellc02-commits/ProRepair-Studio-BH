@@ -17,7 +17,19 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
+          cache: npm
       - name: Install dependencies
-        run: npm install
+        run: npm ci
       - name: Typecheck and build
         run: npm run build
+      - name: Build Windows installer
+        if: github.event_name != 'pull_request'
+        run: npm run dist:win
+      - name: Upload Windows installer
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-artifact@v4
+        with:
+          name: ProRepair-Studio-Windows-x64
+          path: release/*.exe
+          if-no-files-found: error
+          retention-days: 14
