@@ -1,10 +1,10 @@
 import { useMemo, useState } from "react";
 import {
-  Activity, ArrowDownRight, ArrowUpRight, BatteryCharging, Bell, BookOpen,
+  Activity, ArrowUpRight, BatteryCharging, Bell, BookOpen,
   Boxes, Cable, CheckCircle2, ChevronDown, CircuitBoard, Cpu, FileSearch,
   FileText, Filter, Gauge, Globe2, HardDrive, Image as ImageIcon, Layers3,
-  LayoutDashboard, LifeBuoy, Microscope, Moon, MoreHorizontal, PanelLeft,
-  Plus, Search, Settings2, ShieldCheck, Sun, Wrench, Zap
+  LayoutDashboard, Microscope, Moon, MoreHorizontal, PanelLeft,
+  Plus, Search, Settings2, ShieldCheck, Sun, Wrench
 } from "lucide-react";
 
 type ViewKey = "overview" | "finder" | "visual" | "library" | "cases";
