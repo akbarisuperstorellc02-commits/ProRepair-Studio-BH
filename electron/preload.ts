@@ -1,2 +1,4 @@
-// Deliberately minimal preload. Renderer access to Node/Electron APIs stays disabled.
-export {};
+import { contextBridge, ipcRenderer } from "electron";
+type CaseRecord={id:string;title:string;device:string;symptom:string;status:string;notes:string;createdAt:string;updatedAt:string};
+type LibraryRecord={id:string;name:string;storedName:string;size:number;type:string;addedAt:string;category:string};
+contextBridge.exposeInMainWorld("prorepair",{loadWorkspace:():Promise<{cases:CaseRecord[];files:LibraryRecord[]}>=>ipcRenderer.invoke("workspace:load"),saveCases:(cases:CaseRecord[]):Promise<CaseRecord[]>=>ipcRenderer.invoke("workspace:save-cases",cases),importFiles:():Promise<LibraryRecord[]>=>ipcRenderer.invoke("workspace:import"),openFile:(id:string):Promise<boolean>=>ipcRenderer.invoke("workspace:open",id),removeFile:(id:string):Promise<boolean>=>ipcRenderer.invoke("workspace:remove",id)});
