@@ -1,0 +1,107 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://prorepair-studio-bh.github.io/schemas/component-catalog-v1.schema.json",
+  "title": "ProRepair Studio Component Catalog Export",
+  "description": "Portable catalog export format. Imported records are always treated as unverified until reviewed in the destination workspace.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "format",
+    "formatVersion",
+    "exportedAt",
+    "components"
+  ],
+  "properties": {
+    "format": {
+      "const": "ProRepairStudio.ComponentCatalog"
+    },
+    "formatVersion": {
+      "const": 1
+    },
+    "exportedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "components": {
+      "type": "array",
+      "maxItems": 5000,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "partNumber",
+          "marking",
+          "name",
+          "manufacturer",
+          "device",
+          "boardLocation",
+          "boardSide",
+          "matchType",
+          "source"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 100
+          },
+          "partNumber": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "marking": {
+            "type": "string",
+            "maxLength": 120
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 160
+          },
+          "manufacturer": {
+            "type": "string",
+            "maxLength": 120
+          },
+          "device": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "boardLocation": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 240
+          },
+          "boardSide": {
+            "enum": [
+              "Top",
+              "Bottom",
+              "Unknown"
+            ]
+          },
+          "matchType": {
+            "enum": [
+              "Exact Match",
+              "Marking Match",
+              "Pin-Compatible",
+              "Functional Equivalent",
+              "Unverified"
+            ]
+          },
+          "source": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000
+          },
+          "verified": {
+            "type": "boolean",
+            "description": "Exported for audit only; importer intentionally resets this to false."
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      }
+    }
+  }
+}
