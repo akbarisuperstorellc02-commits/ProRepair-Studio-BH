@@ -2,21 +2,23 @@ import { useEffect, useMemo, useState } from "react";
 import WorkspacePanel from "./WorkspacePanel";
 import ComponentFinderPanel from "./ComponentFinderPanel";
 import BoardVisualPanel from "./BoardVisualPanel";
+import DeviceDatabasePanel from "./DeviceDatabasePanel";
 import {
-  ArrowUpRight, BatteryCharging, Bell, BookOpen,
+  ArrowUpRight, BatteryCharging, Bell, BookOpen, Database,
   Boxes, Cable, ChevronDown, CircuitBoard, Cpu, FileSearch,
   FileText, Filter, Gauge, Globe2, HardDrive, Layers3,
   LayoutDashboard, Microscope, Moon, MoreHorizontal, PanelLeft,
   Plus, Search, Settings2, ShieldCheck, Sun, Wrench
 } from "lucide-react";
 
-type ViewKey = "overview" | "finder" | "visual" | "library" | "cases";
+type ViewKey = "overview" | "finder" | "visual" | "library" | "cases" | "devices";
 const navItems: { key: ViewKey; label: string; icon: typeof LayoutDashboard }[] = [
   { key: "overview", label: "داشبورد", icon: LayoutDashboard },
   { key: "finder", label: "یابنده جهانی قطعات", icon: FileSearch },
   { key: "visual", label: "هوشمندی تصویری تعمیر", icon: Microscope },
   { key: "library", label: "کتابخانه شماتیک", icon: BookOpen },
-  { key: "cases", label: "پرونده‌های تعمیر", icon: Wrench }
+  { key: "cases", label: "پرونده‌های تعمیر", icon: Wrench },
+  { key: "devices", label: "بانک مدل‌های گوشی", icon: Database }
 ];
 
 const parts = [
@@ -136,6 +138,7 @@ export default function App() {
         {active==="library" && <WorkspacePanel mode="library" />}
 
         {active==="cases" && <WorkspacePanel mode="cases" />}
+        {active==="devices" && <DeviceDatabasePanel initialQuery={query} />}
 
         <footer className="footer"><span>ProRepair Studio <b>·</b> Local-first repair workspace</span><span><i className="live-dot"/> محیط اولیه توسعه <b>·</b> داده نمایشی</span></footer>
       </div>
