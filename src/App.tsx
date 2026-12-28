@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import WorkspacePanel from "./WorkspacePanel";
 import {
   Activity, ArrowUpRight, BatteryCharging, Bell, BookOpen,
   Boxes, Cable, CheckCircle2, ChevronDown, CircuitBoard, Cpu, FileSearch,
@@ -124,9 +125,9 @@ export default function App() {
 
         {active==="visual" && <section className="content-grid visual-workspace"><div className="panel board-panel"><div className="panel-top"><div><h3>Visual Repair Intelligence</h3><small>تصویر برد، محل قطعه و لایه‌های عیب‌یابی</small></div><button className="secondary-btn"><ImageIcon size={15}/> افزودن تصویر برد</button></div><BoardPreview/><div className="layer-controls"><span>لایه‌های نمایشی</span><label><input type="checkbox" defaultChecked/> قطعات</label><label><input type="checkbox" defaultChecked/> مسیرها</label><label><input type="checkbox"/> نقاط اندازه‌گیری</label><label><input type="checkbox"/> نواحی مشکوک</label></div></div><div className="panel"><div className="panel-top"><div><h3>تحلیل تصویری و فرضیه‌ها</h3><small>نیازمند مدل و شواهد واقعی</small></div></div><div className="empty-visual"><div className="empty-visual-icon"><Microscope size={26}/></div><b>هنوز تصویر دستگاهی بارگذاری نشده است</b><p>پس از انتخاب مدل و افزودن عکس واقعی برد، می‌توان محل قطعات را نشانه‌گذاری و فرضیه‌های عیب را به شواهد و نتایج تست پیوند داد.</p><button className="secondary-btn"><Plus size={15}/> افزودن تصویر</button></div><div className="evidence-list"><b>شرایط محاسبه احتمال</b><span><CheckCircle2 size={15}/> اندازه‌گیری با شرایط تست مشخص</span><span><CheckCircle2 size={15}/> سوابق تعمیر تأییدشده</span><span><CheckCircle2 size={15}/> منبع و Revision برد</span><span><CheckCircle2 size={15}/> نتیجه تست برای هر فرضیه</span></div></div></section>}
 
-        {active==="library" && <section className="panel feature-panel"><div className="feature-intro"><div className="feature-icon cyan"><BookOpen size={23}/></div><div><h2>کتابخانه شماتیک و Boardview</h2><p>مدیریت فایل‌های PDF، شماتیک و Boardview با اتصال به مدل و Revision دقیق.</p></div></div><div className="empty-state large"><FileText size={28}/><b>کتابخانه هنوز خالی است</b><span>فایل‌های دارای مجوز را اضافه کنید؛ فایل‌ها با مدل و Revision دستگاه دسته‌بندی خواهند شد.</span><button className="primary-btn"><Plus size={16}/> افزودن فایل</button></div></section>}
+        {active==="library" && <WorkspacePanel mode="library" />}
 
-        {active==="cases" && <section className="panel feature-panel"><div className="feature-intro"><div className="feature-icon amber"><Wrench size={23}/></div><div><h2>پرونده‌های تعمیر</h2><p>ثبت عیب، شرایط تست، اندازه‌گیری‌ها، قطعات تعویض‌شده و نتیجه نهایی.</p></div></div><div className="empty-state large"><Activity size={28}/><b>هنوز پرونده‌ای ثبت نشده است</b><span>پرونده‌های تعمیر بعداً به موتور احتمالات و دانش قطعات کمک می‌کنند.</span><button className="primary-btn"><Plus size={16}/> پرونده جدید</button></div></section>}
+        {active==="cases" && <WorkspacePanel mode="cases" />}
 
         <footer className="footer"><span>ProRepair Studio <b>·</b> Local-first repair workspace</span><span><i className="live-dot"/> محیط اولیه توسعه <b>·</b> داده نمایشی</span></footer>
       </div>
