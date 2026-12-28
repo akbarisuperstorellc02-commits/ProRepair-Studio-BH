@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import WorkspacePanel from "./WorkspacePanel";
 import {
-  Activity, ArrowUpRight, BatteryCharging, Bell, BookOpen,
+  ArrowUpRight, BatteryCharging, Bell, BookOpen,
   Boxes, Cable, CheckCircle2, ChevronDown, CircuitBoard, Cpu, FileSearch,
   FileText, Filter, Gauge, Globe2, HardDrive, Image as ImageIcon, Layers3,
   LayoutDashboard, Microscope, Moon, MoreHorizontal, PanelLeft,
