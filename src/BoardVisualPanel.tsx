@@ -1,6 +1,6 @@
 import {useEffect,useMemo,useState} from "react";
 import type {MouseEvent} from "react";
-import {Crosshair,ImagePlus,LoaderCircle,MapPin,Save,Trash2,Upload} from "lucide-react";
+import {Crosshair,ImagePlus,MapPin,Save,Trash2,Upload} from "lucide-react";
 type LibraryRecord={id:string;name:string;storedName:string;size:number;type:string;addedAt:string;category:string};
 type Marker={id?:string;fileId:string;x:number;y:number;label:string;kind:string;notes:string;createdAt?:string};
 const imageTypes=["PNG","JPG","JPEG","WEBP","BMP"];
@@ -10,7 +10,7 @@ export default function BoardVisualPanel(){
  const refresh=async()=>{try{const w=await window.prorepair!.loadWorkspace();setFiles(w.files??[]);if(!fileId){const first=(w.files??[]).find(f=>imageTypes.includes(f.type.toUpperCase()));if(first)setFileId(first.id);} }catch(e){setError(e instanceof Error?e.message:"بارگذاری ناموفق بود.");}};
  useEffect(()=>{void refresh();},[]);
  useEffect(()=>{if(!fileId)return;let live=true;setImage("");setMarkers([]);setPending(null);void (async()=>{try{const [pic,w]=await Promise.all([window.prorepair!.getBoardImage(fileId),window.prorepair!.loadWorkspace()]);if(!live)return;setImage(pic.dataUrl);setImageName(pic.name);setMarkers((w.boardMarkers??[]).filter((m:Marker)=>m.fileId===fileId));setError("");}catch(e){if(live)setError(e instanceof Error?e.message:"خواندن تصویر ناموفق بود.");}})();return()=>{live=false;};},[fileId]);
- const importImage=async()=>{try{setBusy(true);const added=await window.prorepair!.importFiles();const accepted=added.filter(f=>imageTypes.includes(f.type.toUpperCase()));await refresh();if(accepted.length){setFileId(accepted[0].id);setError("");}else if(added.length)setError("فایل انتخاب شد، اما تصویر قابل‌نمایش نبود. PNG، JPG، WEBP یا BMP انتخاب کنید.");}catch(e){setError(e instanceof Error?e.message:"واردکردن تصویر ناموفق بود.");}finally{setBusy(false);}};
+ const importImage=async()=>{try{setBusy(true);const added=await window.prorepair!.importBoardImage();const accepted=added.filter(f=>imageTypes.includes(f.type.toUpperCase()));await refresh();if(accepted.length){setFileId(accepted[0].id);setError("");}else if(added.length)setError("فایل انتخاب شد، اما تصویر قابل‌نمایش نبود. PNG، JPG، WEBP یا BMP انتخاب کنید.");}catch(e){setError(e instanceof Error?e.message:"واردکردن تصویر ناموفق بود.");}finally{setBusy(false);}};
  const clickBoard=(e:MouseEvent<HTMLDivElement>)=>{if(!image)return;const r=e.currentTarget.getBoundingClientRect();setPending({x:Math.max(0,Math.min(100,(e.clientX-r.left)/r.width*100)),y:Math.max(0,Math.min(100,(e.clientY-r.top)/r.height*100))});setSaved(false);};
  const addMarker=()=>{if(!pending||!label.trim())return;setMarkers(v=>[...v,{fileId,x:pending.x,y:pending.y,label:label.trim(),kind,notes:notes.trim()}]);setPending(null);setLabel("");setNotes("");setSaved(false);};
  const save=async()=>{if(!fileId)return;setBusy(true);try{const result=await window.prorepair!.saveBoardMarkers(fileId,markers.map(({x,y,label,kind,notes})=>({x,y,label,kind,notes})));setMarkers(result);setSaved(true);setError("");}catch(e){setError(e instanceof Error?e.message:"ذخیره نشانه‌ها ناموفق بود.");}finally{setBusy(false);}};
