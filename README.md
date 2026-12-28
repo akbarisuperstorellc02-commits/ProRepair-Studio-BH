@@ -18,7 +18,7 @@ Requirements: Node.js LTS.
 
 ```powershell
 npm.cmd install
-npm.cmd run dev
+npm.cmd run dev:desktop
 ```
 
 Build Windows package:
