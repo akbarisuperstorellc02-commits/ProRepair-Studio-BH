@@ -1,6 +1,7 @@
 import { app, BrowserWindow, dialog, ipcMain, shell } from "electron";
 import path from "node:path";
 import fs from "node:fs/promises";
+import { constants } from "node:fs";
 import { randomUUID } from "node:crypto";
 const isDev = !app.isPackaged;
 type CaseRecord = { id:string; title:string; device:string; symptom:string; status:string; notes:string; createdAt:string; updatedAt:string };
@@ -14,7 +15,7 @@ async function save(v:Store){ await fs.mkdir(library(),{recursive:true}); const 
 function register(){ 
  ipcMain.handle("workspace:load",()=>load());
  ipcMain.handle("workspace:save-cases",async(_e,cases:CaseRecord[])=>{if(!Array.isArray(cases))throw Error("Invalid case list");const s=await load();s.cases=cases;await save(s);return s.cases;});
- ipcMain.handle("workspace:import",async()=>{const d=await dialog.showOpenDialog({title:"Import repair resources",properties:["openFile","multiSelections"]});if(d.canceled)return [];const s=await load();const added:LibraryRecord[]=[];for(const src of d.filePaths){const st=await fs.stat(src);if(!st.isFile())continue;const id=randomUUID(),name=path.basename(src),storedName=id+path.extname(name).toLowerCase();await fs.copyFile(src,path.join(library(),storedName),fs.constants.COPYFILE_EXCL);const f={id,name,storedName,size:st.size,type:path.extname(name).slice(1).toUpperCase()||"FILE",addedAt:new Date().toISOString(),category:"Unsorted"};s.files.unshift(f);added.push(f);}await save(s);return added;});
+ ipcMain.handle("workspace:import",async()=>{const d=await dialog.showOpenDialog({title:"Import repair resources",properties:["openFile","multiSelections"]});if(d.canceled)return [];const s=await load();const added:LibraryRecord[]=[];for(const src of d.filePaths){const st=await fs.stat(src);if(!st.isFile())continue;const id=randomUUID(),name=path.basename(src),storedName=id+path.extname(name).toLowerCase();await fs.copyFile(src,path.join(library(),storedName),constants.COPYFILE_EXCL);const f={id,name,storedName,size:st.size,type:path.extname(name).slice(1).toUpperCase()||"FILE",addedAt:new Date().toISOString(),category:"Unsorted"};s.files.unshift(f);added.push(f);}await save(s);return added;});
  ipcMain.handle("workspace:open",async(_e,id:string)=>{const s=await load(),f=s.files.find(x=>x.id===id);if(!f)throw Error("File not found");const err=await shell.openPath(path.join(library(),f.storedName));if(err)throw Error(err);return true;});
  ipcMain.handle("workspace:remove",async(_e,id:string)=>{const s=await load(),i=s.files.findIndex(x=>x.id===id);if(i<0)return false;const [f]=s.files.splice(i,1);await fs.rm(path.join(library(),f.storedName),{force:true});await save(s);return true;});
 }
