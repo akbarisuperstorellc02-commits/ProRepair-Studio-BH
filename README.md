@@ -58,3 +58,14 @@ npm.cmd run dist:win
 ## Technology
 
 Electron, React, TypeScript, Vite, and electron-builder. The project is currently marked `UNLICENSED`; review and define a distribution license before publishing source or binaries.
+
+
+## Component catalog interchange
+
+The local component catalog supports JSON backup/restore and UTF-8 CSV export. The versioned JSON envelope uses `format: ProRepairStudio.ComponentCatalog` and `formatVersion: 1`; its schema is published at `docs/component-catalog-v1.schema.json`. Legacy JSON arrays remain accepted for backward compatibility. Unsupported envelope identifiers or versions are rejected before import.
+
+Imported component records are always stored as unverified. The `verified` field in an export is audit information only and is not trusted on import. A visual marking match does not establish electrical compatibility. Confirm package, pinout, voltage limits, function and circuit role against an authoritative datasheet or schematic before substituting a component.
+
+## Board test route
+
+Board markers can be ordered manually. The dashed directional line and arrowhead show the sequence selected by the technician; they are not an automatically inferred electrical net or a diagnostic recommendation. Measurements and conditions should be recorded from actual bench observations.
