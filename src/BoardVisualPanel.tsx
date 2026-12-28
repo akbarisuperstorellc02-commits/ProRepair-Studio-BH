@@ -2,7 +2,8 @@ import {useEffect,useMemo,useState} from "react";
 import type {MouseEvent} from "react";
 import {Crosshair,ImagePlus,MapPin,Save,Trash2,Upload} from "lucide-react";
 type LibraryRecord={id:string;name:string;storedName:string;size:number;type:string;addedAt:string;category:string};
-type ComponentRecord={id:string;partNumber:string;marking:string;name:string;manufacturer:string;device:string;boardLocation:string;boardSide:string;matchType:string;source:string;verified:boolean;createdAt:string};\ntype Marker={id?:string;fileId:string;x:number;y:number;label:string;kind:string;notes:string;voltage:string;resistance:string;diodeReading:string;testCondition:string;componentId:string;createdAt?:string};
+type ComponentRecord={id:string;partNumber:string;marking:string;name:string;manufacturer:string;device:string;boardLocation:string;boardSide:string;matchType:string;source:string;verified:boolean;createdAt:string};
+type Marker={id?:string;fileId:string;x:number;y:number;label:string;kind:string;notes:string;voltage:string;resistance:string;diodeReading:string;testCondition:string;componentId:string;createdAt?:string};
 const imageTypes=["PNG","JPG","JPEG","WEBP","BMP"];
 export default function BoardVisualPanel(){
  const [files,setFiles]=useState<LibraryRecord[]>([]),[components,setComponents]=useState<ComponentRecord[]>([]),[componentId,setComponentId]=useState(""),[fileId,setFileId]=useState(""),[image,setImage]=useState(""),[imageName,setImageName]=useState(""),[markers,setMarkers]=useState<Marker[]>([]),[label,setLabel]=useState(""),[kind,setKind]=useState("IC / قطعه"),[notes,setNotes]=useState(""),[voltage,setVoltage]=useState(""),[resistance,setResistance]=useState(""),[diodeReading,setDiodeReading]=useState(""),[testCondition,setTestCondition]=useState(""),[pending,setPending]=useState<{x:number;y:number}|null>(null),[busy,setBusy]=useState(false),[error,setError]=useState(""),[saved,setSaved]=useState(false);
