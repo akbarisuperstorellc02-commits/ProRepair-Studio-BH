@@ -93,3 +93,8 @@ The application currently provides the local record-management and interchange f
 Device catalog CSV interchange
 
 The device catalog also supports UTF-8 CSV import and export. CSV headers are fixed and case-sensitive: `Brand, Model, Model code, Variant, Board revision, Chipset, Notes, Source reference`. Values containing commas, quotes, or line breaks are quoted using standard CSV escaping. Imported rows are always unverified; the user-verification column is intentionally not accepted as proof during import. JSON exports use the versioned `ProRepairStudio.DeviceCatalog` envelope.
+
+
+## Device-to-board cross-link
+
+The board annotation view can prefill a board profile from a user-reviewed device catalog record. The technician can then link a board marker to component records whose device label matches the selected board model. This is a convenience filter over local records, not a validated hardware compatibility assertion. Board revision and variant remain technician-reviewed metadata; a prefilled profile must be checked against the physical PCB and its source documentation.
