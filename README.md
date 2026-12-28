@@ -1,32 +1,60 @@
 # ProRepair Studio
 
-Professional mobile-device boardview, schematic, component intelligence, and visual repair workspace.
+A local-first Windows desktop workspace for mobile-device repair documentation, component cataloging, and visual board annotation.
 
-## Initial scope
-- Dockable repair-workspace layout with dark/light themes.
-- Device and board revision catalog foundation.
-- Global Component Finder with separate exact, marking, pin-compatible, and functional-equivalent match classes.
-- Visual Repair Intelligence for board images, component locations, evidence-backed fault hypotheses, and guided test paths.
-- Repair records, measurements, source references, and verification status.
-- Persian, English, and Arabic localization foundations.
+## Implemented foundation
 
-## Important data policy
-This starter contains interface scaffolding and clearly labeled sample/demo data only. It does not ship copyrighted schematics, boardviews, or unverified compatibility claims. Repair probabilities must be calculated from sourced, validated evidence; never fabricate percentages. A matching marking or package alone does not establish safe component interchangeability.
+- Electron + React + TypeScript desktop application.
+- Dark/light appearance and Persian-first workspace UI with language selector scaffolding.
+- Local repair cases with status tracking and input validation.
+- Local resource library with file import, open, and delete operations.
+- Component catalog with part number, marking, manufacturer, device model, board location/side, match classification, source reference, and user verification flag.
+- Component search over records entered into the local catalog. The global search field forwards its query to this catalog.
+- Board image import (PNG/JPG/JPEG/WEBP/BMP; 25 MB limit), point annotations, links to catalog records, editable markers, multiple measurement entries per marker, and reorderable numbered test route.
+- CSV report export for cases, component records, board markers, and measurement history.
+- Windows x64 NSIS installer workflow in GitHub Actions.
+
+## Data integrity and repair safety
+
+- The catalog is local to the user's computer; no worldwide device/component dataset is bundled.
+- A source reference is required when adding a component record.
+- "Verified" means the technician marked the record as verified. It is not an independent certification by this application.
+- Similar marking, package, or appearance does not establish safe interchangeability. Confirm pinout, package, electrical limits, protocol, thermal requirements, and circuit role from reliable documentation before substitution.
+- Board measurements are manually entered. The application does not read a multimeter or probe a live board.
+- The board preview and sample component labels on the dashboard are illustrative only, not device-specific repair data.
+- Fault probabilities are not fabricated. The interface leaves them unscored until evidence and a validated model are available.
+- Do not import copyrighted schematics or boardviews unless you have the rights or a compatible license.
+
+## Local data location
+
+Workspace data is stored in Electron's `userData/workspace` directory. The app uses a JSON workspace manifest and a local library folder. Back up this directory before reinstalling or moving the application.
 
 ## Development
-Requirements: Node.js LTS.
+
+Requirements: Node.js 22 and npm.
 
 ```powershell
 npm.cmd install
 npm.cmd run dev:desktop
 ```
 
-Build Windows package:
+Build Windows installer:
 
 ```powershell
 npm.cmd run build
 npm.cmd run dist:win
 ```
 
+## Current limitations / next milestones
+
+- No built-in global phone model or component database yet.
+- No automatic cross-device component equivalence engine yet.
+- No schematic/Boardview renderer or electrical net extraction yet.
+- No automatic fault probability engine; evidence-based diagnosis remains a future milestone.
+- Language selector is a UI foundation; full translation coverage is not complete.
+- Windows CI packaging is not a substitute for installation and hardware testing on Windows 10 and 11.
+- Dependency lockfile, dependency audit, signed installer, offline-bundled fonts, and dedicated application icon remain release-hardening work.
+
 ## Technology
-Electron, React, TypeScript, Vite, and electron-builder. Local database and document ingestion are planned as subsequent implementation milestones.
+
+Electron, React, TypeScript, Vite, and electron-builder. The project is currently marked `UNLICENSED`; review and define a distribution license before publishing source or binaries.
