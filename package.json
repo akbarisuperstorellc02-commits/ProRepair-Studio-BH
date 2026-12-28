@@ -11,7 +11,9 @@
     "typecheck": "tsc --noEmit && tsc -p tsconfig.electron.json --noEmit",
     "build": "tsc --noEmit && tsc -p tsconfig.electron.json --noEmit && vite build",
     "preview": "vite preview",
-    "dist:win": "npm run build && electron-builder --win nsis"
+    "dist:win": "npm run build && electron-builder --win nsis",
+    "build:electron": "tsc -p tsconfig.electron.json",
+    "dev:desktop": "npm run build:electron && concurrently -k \"vite --host 127.0.0.1\" \"wait-on http://127.0.0.1:5173 && electron .\""
   },
   "dependencies": {
     "lucide-react": "^0.468.0",
@@ -26,7 +28,9 @@
     "electron": "^33.2.1",
     "electron-builder": "^25.1.8",
     "typescript": "^5.7.2",
-    "vite": "^6.0.5"
+    "vite": "^6.0.5",
+    "concurrently": "^9.1.2",
+    "wait-on": "^8.0.1"
   },
   "build": {
     "appId": "com.prorepair.studio",
