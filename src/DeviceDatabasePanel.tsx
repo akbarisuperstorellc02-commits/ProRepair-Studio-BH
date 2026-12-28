@@ -1,5 +1,5 @@
 import {useEffect,useMemo,useState} from "react";
-import {Database,Download,FileUp,Plus,RefreshCw,Search,ShieldCheck,Trash2,Upload,Save,X} from "lucide-react";
+import {Database,Download,FileUp,RefreshCw,Search,ShieldCheck,Trash2,Save,X} from "lucide-react";
 type Device={id:string;brand:string;model:string;modelCode:string;variant:string;boardRevision:string;chipset:string;notes:string;sourceReference:string;verified:boolean;createdAt:string;updatedAt:string};
 type Draft=Omit<Device,"id"|"createdAt"|"updatedAt">;
 const blank:Draft={brand:"",model:"",modelCode:"",variant:"",boardRevision:"",chipset:"",notes:"",sourceReference:"",verified:false};

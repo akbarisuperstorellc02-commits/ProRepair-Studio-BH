@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://prorepair-studio-bh.github.io/schemas/device-catalog-v1.schema.json",
+  "title": "ProRepair Studio Device Catalog Export",
+  "description": "Versioned device catalog interchange. Imported records must be reviewed before being treated as verified.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "format",
+    "formatVersion",
+    "exportedAt",
+    "devices"
+  ],
+  "properties": {
+    "format": {
+      "const": "ProRepairStudio.DeviceCatalog"
+    },
+    "formatVersion": {
+      "const": 1
+    },
+    "exportedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "devices": {
+      "type": "array",
+      "maxItems": 10000,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "brand",
+          "model",
+          "sourceReference"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 100
+          },
+          "brand": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "model": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "modelCode": {
+            "type": "string",
+            "maxLength": 120
+          },
+          "variant": {
+            "type": "string",
+            "maxLength": 120
+          },
+          "boardRevision": {
+            "type": "string",
+            "maxLength": 120
+          },
+          "chipset": {
+            "type": "string",
+            "maxLength": 160
+          },
+          "notes": {
+            "type": "string",
+            "maxLength": 3000
+          },
+          "sourceReference": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000
+          },
+          "verified": {
+            "type": "boolean",
+            "description": "Audit field only; imports are reset to false."
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      }
+    }
+  }
+}

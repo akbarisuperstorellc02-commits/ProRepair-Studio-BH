@@ -69,3 +69,22 @@ Imported component records are always stored as unverified. The `verified` field
 ## Board test route
 
 Board markers can be ordered manually. The dashed directional line and arrowhead show the sequence selected by the technician; they are not an automatically inferred electrical net or a diagnostic recommendation. Measurements and conditions should be recorded from actual bench observations.
+
+## Device catalog interchange and provenance
+
+The local device catalog supports a versioned JSON envelope:
+`format: ProRepairStudio.DeviceCatalog`, `formatVersion: 1`, `exportedAt`, and a `devices` array. The JSON Schema is published at `docs/device-catalog-v1.schema.json`. A legacy top-level array is also accepted by the desktop import UI for convenience.
+
+Each record requires a brand, model, and a traceable source reference. Optional fields describe model code, regional variant, board revision, chipset, and technician notes. Imported records are always reset to unverified. The user verification flag means only that a technician reviewed the entry; it is not manufacturer certification and does not prove component interchangeability.
+
+### Data source and licensing rules
+
+- Record the original source URL or a human-readable reference for every imported device entry.
+- Prefer manufacturer datasheets, service documentation distributed with permission, and sources whose terms explicitly allow the intended use.
+- Before importing third-party datasets, check copyright, database rights, license compatibility, redistribution conditions, and attribution requirements.
+- Do not scrape access-controlled services or bundle copyrighted schematics, boardviews, or service manuals without permission.
+- Preserve source attribution and license metadata when a dataset license requires it. A source URL alone does not grant redistribution rights.
+- Do not treat community reports, matching model names, or similar board markings as proof of electrical compatibility.
+- Keep imported data unverified until a technician checks the model, variant, board revision, and source.
+
+The application currently provides the local record-management and interchange framework; it does not ship with a global device dataset or independently certify source accuracy.
