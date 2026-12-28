@@ -9,7 +9,7 @@
   "scripts": {
     "dev": "vite",
     "typecheck": "tsc --noEmit && tsc -p tsconfig.electron.json --noEmit",
-    "build": "tsc --noEmit && tsc -p tsconfig.electron.json --noEmit && vite build",
+    "build": "tsc --noEmit && npm run build:electron && vite build",
     "preview": "vite preview",
     "dist:win": "npm run build && electron-builder --win nsis",
     "build:electron": "tsc -p tsconfig.electron.json",
