@@ -2,10 +2,11 @@ import {useEffect,useMemo,useState} from "react";
 import {Database,FileSearch,Plus,Search,ShieldCheck,Trash2} from "lucide-react";
 type ComponentRecord={id:string;partNumber:string;marking:string;name:string;manufacturer:string;device:string;boardLocation:string;boardSide:string;matchType:string;source:string;verified:boolean;createdAt:string};
 const empty={partNumber:"",marking:"",name:"",manufacturer:"",device:"",boardLocation:"",boardSide:"Top",matchType:"Exact Match",source:"",verified:false};
-export default function ComponentFinderPanel(){
- const [items,setItems]=useState<ComponentRecord[]>([]),[query,setQuery]=useState(""),[showForm,setShowForm]=useState(false),[form,setForm]=useState(empty),[busy,setBusy]=useState(false),[error,setError]=useState("");
+export default function ComponentFinderPanel({initialQuery=""}:{initialQuery?:string}){
+ const [items,setItems]=useState<ComponentRecord[]>([]),[query,setQuery]=useState(initialQuery),[showForm,setShowForm]=useState(false),[form,setForm]=useState(empty),[busy,setBusy]=useState(false),[error,setError]=useState("");
  const refresh=async()=>{try{if(!window.prorepair)throw Error("کاتالوگ در نسخه دسکتاپ در دسترس است.");const data=await window.prorepair.loadWorkspace();setItems(data.components??[]);setError("");}catch(e){setError(e instanceof Error?e.message:"بارگذاری کاتالوگ ناموفق بود.");}};
  useEffect(()=>{void refresh();},[]);
+ useEffect(()=>{setQuery(initialQuery);},[initialQuery]);
  const results=useMemo(()=>{const q=query.trim().toLowerCase();if(!q)return items;return items.filter(x=>[x.partNumber,x.marking,x.name,x.manufacturer,x.device,x.boardLocation,x.boardSide,x.matchType].join(" ").toLowerCase().includes(q));},[items,query]);
  const add=async()=>{if(!form.partNumber.trim()||!form.device.trim()||!form.boardLocation.trim()||!form.source.trim())return;setBusy(true);try{const saved=await window.prorepair!.addComponent({...form,partNumber:form.partNumber.trim(),device:form.device.trim(),boardLocation:form.boardLocation.trim(),source:form.source.trim()});setItems(v=>[saved,...v]);setForm(empty);setShowForm(false);setError("");}catch(e){setError(e instanceof Error?e.message:"ثبت قطعه ناموفق بود.");}finally{setBusy(false);}};
  const remove=async(id:string)=>{if(!confirm("این رکورد از کاتالوگ محلی حذف شود؟"))return;try{await window.prorepair!.removeComponent(id);setItems(v=>v.filter(x=>x.id!==id));}catch(e){setError(e instanceof Error?e.message:"حذف رکورد ناموفق بود.");}};
