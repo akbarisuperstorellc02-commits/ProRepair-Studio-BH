@@ -88,3 +88,8 @@ Each record requires a brand, model, and a traceable source reference. Optional 
 - Keep imported data unverified until a technician checks the model, variant, board revision, and source.
 
 The application currently provides the local record-management and interchange framework; it does not ship with a global device dataset or independently certify source accuracy.
+
+
+Device catalog CSV interchange
+
+The device catalog also supports UTF-8 CSV import and export. CSV headers are fixed and case-sensitive: `Brand, Model, Model code, Variant, Board revision, Chipset, Notes, Source reference`. Values containing commas, quotes, or line breaks are quoted using standard CSV escaping. Imported rows are always unverified; the user-verification column is intentionally not accepted as proof during import. JSON exports use the versioned `ProRepairStudio.DeviceCatalog` envelope.
