@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import WorkspacePanel from "./WorkspacePanel";
 import ComponentFinderPanel from "./ComponentFinderPanel";
 import BoardVisualPanel from "./BoardVisualPanel";
@@ -60,6 +60,10 @@ export default function App() {
   const [query, setQuery] = useState("");
   const [language, setLanguage] = useState("FA");
   const [selectedPart, setSelectedPart] = useState("U3200");
+  const [workspaceStats, setWorkspaceStats] = useState({cases:0,components:0,verified:0,markers:0,files:0});
+  const [workspaceReady,setWorkspaceReady] = useState(false);
+  useEffect(()=>{let live=true;const refresh=async()=>{try{const w=await window.prorepair?.loadWorkspace();if(!live||!w)return;setWorkspaceStats({cases:w.cases.length,components:w.components.length,verified:w.components.filter(x=>x.verified).length,markers:w.boardMarkers.length,files:w.files.length});setWorkspaceReady(true);}catch{if(live)setWorkspaceReady(false);}};void refresh();const timer=window.setInterval(()=>void refresh(),15000);return()=>{live=false;window.clearInterval(timer);};},[]);
+  const exportReport=async()=>{try{const w=await window.prorepair?.loadWorkspace();if(!w)throw new Error("گزارش فقط در نسخه دسکتاپ در دسترس است.");const rows=[["ProRepair Studio report",new Date().toISOString()],["Repair cases",String(w.cases.length)],["Components",String(w.components.length)],["User-verified component records",String(w.components.filter(x=>x.verified).length)],["Board markers",String(w.boardMarkers.length)],["Library files",String(w.files.length)],[],["Case ID","Title","Device","Symptom","Status","Notes"],...w.cases.map(x=>[x.id,x.title,x.device,x.symptom,x.status,x.notes]),[],["Component ID","Part number","Marking","Name","Manufacturer","Device","Board location","Board side","Match type","Source","User verified"],...w.components.map(x=>[x.id,x.partNumber,x.marking,x.name,x.manufacturer,x.device,x.boardLocation,x.boardSide,x.matchType,x.source,String(x.verified)])];const csv=rows.map(row=>row.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\\r\\n");const blob=new Blob(["\\uFEFF",csv],{type:"text/csv;charset=utf-8"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="ProRepair-Studio-Report-"+new Date().toISOString().slice(0,10)+".csv";a.click();URL.revokeObjectURL(url);}catch(e){window.alert(e instanceof Error?e.message:"ساخت گزارش ناموفق بود.");}};
   const filteredParts = useMemo(() => parts.filter(p => [p.ref,p.name,p.code,p.area].join(" ").toLowerCase().includes(query.toLowerCase())), [query]);
   const current = navItems.find(n => n.key === active)?.label ?? "داشبورد";
 
@@ -73,12 +77,12 @@ export default function App() {
       <div className="nav-caption">WORKSPACE</div>
       <nav>{navItems.map(item => <button key={item.key} className={active===item.key?"nav-item active":"nav-item"} onClick={()=>setActive(item.key)}><item.icon size={18}/><span>{item.label}</span>{item.key==="finder"&&<em>NEW</em>}</button>)}</nav>
       <div className="nav-caption tools-caption">TOOLS</div>
-      <button className="nav-item"><Cable size={18}/><span>تحلیل مسیر و نت</span></button>
-      <button className="nav-item"><Gauge size={18}/><span>اندازه‌گیری‌ها</span></button>
-      <button className="nav-item"><Boxes size={18}/><span>بانک قطعات</span></button>
+      <button className="nav-item" onClick={()=>setActive("visual")}><Cable size={18}/><span>تحلیل مسیر و نت</span></button>
+      <button className="nav-item" onClick={()=>setActive("visual")}><Gauge size={18}/><span>اندازه‌گیری‌ها</span></button>
+      <button className="nav-item" onClick={()=>setActive("finder")}><Boxes size={18}/><span>بانک قطعات</span></button>
       <div className="sidebar-bottom">
-        <div className="storage-card"><div className="storage-head"><HardDrive size={15}/> فضای محلی <span>آماده</span></div><div className="storage-bar"><i/></div><small>پایگاه داده هنوز راه‌اندازی نشده است</small></div>
-        <button className="nav-item"><Settings2 size={18}/><span>تنظیمات</span></button>
+        <div className="storage-card"><div className="storage-head"><HardDrive size={15}/> فضای محلی <span>آماده</span></div><div className="storage-bar"><i/></div><small>{workspaceReady?`${workspaceStats.files} فایل · ${workspaceStats.components} قطعه · ${workspaceStats.cases} پرونده`:"فضای محلی در دسترس نیست"}</small></div>
+        <button className="nav-item" onClick={()=>setDark(v=>!v)}><Settings2 size={18}/><span>تنظیمات نمایش / تم</span></button>
         <div className="profile-row"><div className="avatar">PR</div><div><b>Repair Technician</b><small>Local profile</small></div><MoreHorizontal size={18}/></div>
       </div>
     </aside>
@@ -87,7 +91,7 @@ export default function App() {
       <header className="topbar">
         <div className="breadcrumbs"><PanelLeft size={17}/><span>Workspace</span><i>/</i><b>{current}</b></div>
         <div className="top-actions">
-          <div className="global-search"><Search size={16}/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="جست‌وجوی مدل، قطعه، شماره فنی..." /><kbd>⌘ K</kbd></div>
+          <div className="global-search"><Search size={16}/><input value={query} onChange={e=>setQuery(e.target.value)} onKeyDown={e=>{if(e.key==="Enter")setActive("finder");}} placeholder="جست‌وجوی مدل، قطعه، شماره فنی..." /><kbd>Enter</kbd></div>
           <button className="icon-btn" onClick={()=>setDark(!dark)} title="تغییر تم">{dark?<Sun size={17}/>:<Moon size={17}/>}</button>
           <button className="icon-btn" onClick={()=>setLanguage(language==="FA"?"EN":language==="EN"?"AR":"FA")} title="Language"><Globe2 size={17}/><small>{language}</small></button>
           <button className="icon-btn notification"><Bell size={17}/><i/></button>
@@ -98,15 +102,15 @@ export default function App() {
       <div className="page-content">
         <div className="welcome-row">
           <div><div className="eyebrow"><span className="live-dot"/> REPAIR INTELLIGENCE PLATFORM <span className="version-chip">PREVIEW 0.1</span></div><h1>{active==="overview"?"مرکز فرمان تعمیرات":current}</h1><p>ابزارهای تخصصی تحلیل برد، شناسایی قطعات و مستندسازی تعمیرات در یک محیط کاری.</p></div>
-          <div className="welcome-actions"><button className="secondary-btn"><FileText size={16}/> گزارش‌ها</button><button className="primary-btn" onClick={()=>setActive("finder")}><Plus size={17}/> جست‌وجوی قطعه</button></div>
+          <div className="welcome-actions"><button className="secondary-btn" onClick={()=>void exportReport()}><FileText size={16}/> خروجی گزارش CSV</button><button className="primary-btn" onClick={()=>setActive("finder")}><Plus size={17}/> جست‌وجوی قطعه</button></div>
         </div>
 
         {active==="overview" && <>
           <section className="metric-grid">
-            <div className="metric-card"><div className="metric-icon purple"><CircuitBoard size={19}/></div><div className="metric-label">مدل‌های دستگاه</div><div className="metric-value">—</div><div className="metric-foot">پس از ورود داده نمایش داده می‌شود</div></div>
-            <div className="metric-card"><div className="metric-icon cyan"><Cpu size={19}/></div><div className="metric-label">قطعات فهرست‌شده</div><div className="metric-value">—</div><div className="metric-foot">بانک قطعات هنوز خالی است</div></div>
-            <div className="metric-card"><div className="metric-icon amber"><Wrench size={19}/></div><div className="metric-label">پرونده‌های تعمیر</div><div className="metric-value">۰</div><div className="metric-foot">هنوز پرونده‌ای ثبت نشده</div></div>
-            <div className="metric-card"><div className="metric-icon green"><ShieldCheck size={19}/></div><div className="metric-label">داده‌های تأییدشده</div><div className="metric-value">۰٪</div><div className="metric-foot">در انتظار منابع معتبر</div></div>
+            <div className="metric-card"><div className="metric-icon purple"><CircuitBoard size={19}/></div><div className="metric-label">مدل‌های دستگاه</div><div className="metric-value">—</div><div className="metric-foot">مدل‌ها در کاتالوگ قطعات ثبت می‌شوند</div></div>
+            <div className="metric-card"><div className="metric-icon cyan"><Cpu size={19}/></div><div className="metric-label">قطعات فهرست‌شده</div><div className="metric-value">{workspaceStats.components}</div><div className="metric-foot">رکوردهای محلی قطعات</div></div>
+            <div className="metric-card"><div className="metric-icon amber"><Wrench size={19}/></div><div className="metric-label">پرونده‌های تعمیر</div><div className="metric-value">{workspaceStats.cases}</div><div className="metric-foot">پرونده‌های ذخیره‌شده</div></div>
+            <div className="metric-card"><div className="metric-icon green"><ShieldCheck size={19}/></div><div className="metric-label">داده‌های تأییدشده</div><div className="metric-value">{workspaceStats.components?Math.round(workspaceStats.verified/workspaceStats.components*100):"—"}{workspaceStats.components?"٪":""}</div><div className="metric-foot">{workspaceStats.verified} رکورد علامت‌گذاری‌شده به‌عنوان تأییدشده توسط کاربر</div></div>
           </section>
 
           <div className="section-heading"><div><h2>نمای تصویری برد</h2><p>نقشه تعاملی محل قطعات و مسیرهای تست</p></div><button className="text-btn" onClick={()=>setActive("visual")}>باز کردن ابزار تصویری <ArrowUpRight size={15}/></button></div>
