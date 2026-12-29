@@ -3,7 +3,7 @@ import type {MouseEvent} from "react";
 import {ChevronDown,ChevronUp,Crosshair,Download,ImagePlus,MapPin,Save,Trash2,Upload} from "lucide-react";
 type LibraryRecord={id:string;name:string;storedName:string;size:number;type:string;addedAt:string;category:string};
 type DeviceRecord={id:string;brand:string;model:string;modelCode:string;variant:string;boardRevision:string;chipset:string;notes:string;sourceReference:string;verified:boolean;createdAt:string;updatedAt:string};
-type ComponentRecord={id:string;partNumber:string;marking:string;name:string;manufacturer:string;device:string;boardLocation:string;boardSide:string;matchType:string;source:string;verified:boolean;createdAt:string};
+type ComponentRecord={id:string;partNumber:string;marking:string;name:string;manufacturer:string;device:string;variant:string;boardRevision:string;boardLocation:string;boardSide:string;matchType:string;source:string;verified:boolean;createdAt:string};
 type Measurement={id:string;kind:string;value:string;unit:string;condition:string;notes:string;measuredAt:string};
 type Marker={id?:string;measurements:Measurement[];fileId:string;x:number;y:number;label:string;kind:string;notes:string;voltage:string;resistance:string;diodeReading:string;testCondition:string;componentId:string;createdAt?:string};
 type BoardProfile={fileId:string;deviceModel:string;variant:string;boardRevision:string;revisionLabel:string;sourceReference:string;notes:string;updatedAt:string};

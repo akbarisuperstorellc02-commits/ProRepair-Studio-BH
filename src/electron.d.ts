@@ -1,7 +1,7 @@
 export {};
 type CaseRecord={id:string;title:string;device:string;symptom:string;status:string;notes:string;createdAt:string;updatedAt:string};
 type LibraryRecord={id:string;name:string;storedName:string;size:number;type:string;addedAt:string;category:string};
-type ComponentRecord={id:string;partNumber:string;marking:string;name:string;manufacturer:string;device:string;boardLocation:string;boardSide:string;matchType:string;source:string;verified:boolean;createdAt:string};
+type ComponentRecord={id:string;partNumber:string;marking:string;name:string;manufacturer:string;device:string;variant:string;boardRevision:string;boardLocation:string;boardSide:string;matchType:string;source:string;verified:boolean;createdAt:string};
 type Measurement={id:string;kind:string;value:string;unit:string;condition:string;notes:string;measuredAt:string};
 type BoardMarker={id:string;measurements:Measurement[];fileId:string;x:number;y:number;label:string;kind:string;notes:string;voltage:string;resistance:string;diodeReading:string;testCondition:string;componentId:string;createdAt:string};
 type BoardProfile={fileId:string;deviceModel:string;variant:string;boardRevision:string;revisionLabel:string;sourceReference:string;notes:string;updatedAt:string};
