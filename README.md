@@ -112,3 +112,8 @@ Component records now include optional `variant` and `boardRevision` fields. Exi
 ## Component import validation and duplicate identity
 
 Component import now validates optional `variant` and `boardRevision` values against the same length limits used by component editing. Duplicate detection uses one normalized identity key across existing workspace records and imported records: device, variant, board revision, part number, board location, and board side. Legacy records without variant or revision are treated as empty values, preserving backward compatibility. The JSON Schema documents both fields as optional so older catalog exports remain valid.
+
+
+## Component catalog quality audit
+
+The component finder includes a read-only audit over the complete local catalog, independent of active search filters. It reports missing required fields, unverified records, exact duplicate identities, and likely same-part/model records whose recorded board location or side differs. Missing optional variant and board revision values are informational warnings only. The report can be exported as JSON. No record is automatically modified or deleted; technicians must review each finding against its source documentation. The audit does not establish electrical compatibility.
