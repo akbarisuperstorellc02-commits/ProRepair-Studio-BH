@@ -117,3 +117,8 @@ Component import now validates optional `variant` and `boardRevision` values aga
 ## Component catalog quality audit
 
 The component finder includes a read-only audit over the complete local catalog, independent of active search filters. It reports missing required fields, unverified records, exact duplicate identities, and likely same-part/model records whose recorded board location or side differs. Missing optional variant and board revision values are informational warnings only. The report can be exported as JSON. No record is automatically modified or deleted; technicians must review each finding against its source documentation. The audit does not establish electrical compatibility.
+
+
+## Local library safety limits
+
+Resource imports are limited to 100 files per batch, 250 MB per file, and 1 GB total per batch. Library file operations resolve stored names inside the application's workspace library and reject path traversal values from a modified or damaged workspace manifest. Board images retain the stricter 25 MB limit. These safeguards reduce accidental oversized imports and prevent a tampered manifest from directing open/delete operations outside the library; they are not a substitute for operating-system account security or backups.
