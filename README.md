@@ -127,3 +127,12 @@ Resource imports are limited to 100 files per batch, 250 MB per file, and 1 GB t
 ## Responsive and offline interface notes
 
 The main workspace adapts its navigation, dashboard grids, and data tables to narrow windows and mobile-sized viewports. The base interface no longer downloads web fonts at runtime; it uses locally available system font fallbacks. The component and device catalogs remain local user-managed datasets, not a preloaded worldwide database.
+
+
+## Online smartphone model catalogue
+
+The device database view can query the public TechAPI smartphone search catalogue when an internet connection is available. The upstream project documents 97,881 smartphone variant records (43,325 base products) in its 2026-12-11 data release. Search results can be added individually to the local workspace; imported entries are always marked unverified and retain a source reference and attribution note.
+
+Data attribution: TechAPI (https://github.com/GetTechAPI/TechAPI), licensed CC BY-SA 4.0. See the upstream repository and its data license for the current terms. The app does not bundle the upstream dataset in its installer; the online catalogue is fetched at runtime and cached only in the current view. A network connection is required for this catalogue.
+
+Important scope boundary: smartphone names and general specifications do not provide boardviews, schematics, component reference designators, PCB locations, pinouts, or cross-model electrical compatibility. Those repair records must come from separately licensed or manufacturer-authorized repair documentation and remain independently sourced and technician-reviewed.

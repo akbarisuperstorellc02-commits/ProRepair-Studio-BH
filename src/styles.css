@@ -69,3 +69,17 @@
  .icon-btn{min-width:31px}
  .welcome-actions{flex-direction:column}
 }
+
+
+/* Online smartphone catalogue */
+.remote-device-panel{display:flex;flex-direction:column;gap:10px;margin:14px 0;padding:14px;border:1px solid var(--line);border-radius:13px;background:var(--panel2)}
+.remote-device-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.remote-device-heading>div{display:grid;gap:5px}
+.remote-device-heading b{display:flex;align-items:center;gap:7px;color:var(--text);font-size:13px}
+.remote-device-heading small,.remote-device-summary{color:var(--muted);font-size:10px}
+.remote-device-state{display:flex;align-items:center;gap:9px;padding:14px;border:1px dashed var(--line);border-radius:9px;color:var(--muted);font-size:11px}
+.remote-device-list{max-height:520px;overflow:auto;padding-right:2px}
+.remote-device-row{background:var(--panel)}
+.remote-device-row .device-row-main{min-width:180px}
+.remote-device-row .secondary-btn{flex-shrink:0}
+@media(max-width:650px){.remote-device-heading{align-items:flex-start;flex-direction:column}.remote-device-row{align-items:flex-start}.remote-device-row .secondary-btn{margin-right:44px}}
