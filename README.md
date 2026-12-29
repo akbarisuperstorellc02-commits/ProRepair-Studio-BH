@@ -136,3 +136,9 @@ The device database view can query the public TechAPI smartphone search catalogu
 Data attribution: TechAPI (https://github.com/GetTechAPI/TechAPI), licensed CC BY-SA 4.0. See the upstream repository and its data license for the current terms. The app does not bundle the upstream dataset in its installer; the online catalogue is fetched at runtime and cached only in the current view. A network connection is required for this catalogue.
 
 Important scope boundary: smartphone names and general specifications do not provide boardviews, schematics, component reference designators, PCB locations, pinouts, or cross-model electrical compatibility. Those repair records must come from separately licensed or manufacturer-authorized repair documentation and remain independently sourced and technician-reviewed.
+
+## Board and schematic resource library
+
+The desktop library stores user-selected repair resources locally and records resource type, exact device model, variant, board revision, source reference, license/provenance notes, and a user verification flag. PDF schematics and other documents open with the operating system's associated viewer; board photos can be used in the visual marker workspace. Files are not bundled with the application and are not scraped from paid databases.
+
+Importing a boardview file catalogs the file but does not imply that every proprietary format can be rendered or electrically interpreted. A user-verified flag is an operator assertion, not independent validation. Do not use demo board artwork as real device data.

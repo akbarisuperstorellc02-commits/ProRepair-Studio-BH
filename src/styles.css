@@ -83,3 +83,6 @@
 .remote-device-row .device-row-main{min-width:180px}
 .remote-device-row .secondary-btn{flex-shrink:0}
 @media(max-width:650px){.remote-device-heading{align-items:flex-start;flex-direction:column}.remote-device-row{align-items:flex-start}.remote-device-row .secondary-btn{margin-right:44px}}
+
+/* Board and schematic resource library */
+.library-search{margin:12px 0 16px}.library-item{flex-wrap:wrap}.library-item .workspace-item-main{min-width:180px}.library-meta{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:14px;margin:8px 0 2px;border:1px solid var(--line);border-radius:9px;background:var(--input)}.library-meta label{display:flex;flex-direction:column;gap:5px;font-size:10px;color:var(--muted)}.library-meta input,.library-meta select,.library-meta textarea{width:100%;min-width:0;border:1px solid var(--line);border-radius:7px;background:var(--panel);color:var(--text);padding:8px;font:inherit;font-size:11px}.library-meta .wide{grid-column:1/-1}.library-meta .library-verify{flex-direction:row;align-items:center;grid-column:1/-1}.library-meta .library-verify input{width:auto}.library-meta button{justify-self:start}@media(max-width:900px){.library-meta{grid-template-columns:1fr}.library-meta .wide,.library-meta .library-verify{grid-column:auto}}
