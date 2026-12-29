@@ -98,3 +98,7 @@ The device catalog also supports UTF-8 CSV import and export. CSV headers are fi
 ## Device-to-board cross-link
 
 The board annotation view can prefill a board profile from a user-reviewed device catalog record. The technician can then link a board marker to component records whose device label matches the selected board model. This is a convenience filter over local records, not a validated hardware compatibility assertion. Board revision and variant remain technician-reviewed metadata; a prefilled profile must be checked against the physical PCB and its source documentation.
+
+## Component finder filters and cross-reference evidence
+
+The component finder can narrow the local catalog by manufacturer, exact device label, technician verification flag, and the record's declared match type. Search text also includes the source reference. Cross-reference candidates are grouped by literal normalized part-number match, literal normalized marking match, or matching recorded component role. These are catalog search signals only: the app does not infer pin compatibility, electrical equivalence, package identity, or probability from a text match. A user verification flag records technician review and is not independent validation. Results remain limited to records stored in the local catalog; no global dataset or online lookup is implied.
