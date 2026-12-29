@@ -53,7 +53,7 @@ npm.cmd run dist:win
 - No automatic fault probability engine; evidence-based diagnosis remains a future milestone.
 - Language selector is a UI foundation; full translation coverage is not complete.
 - Windows CI packaging is not a substitute for installation and hardware testing on Windows 10 and 11.
-- Dependency lockfile, dependency audit, signed installer, offline-bundled fonts, and dedicated application icon remain release-hardening work.
+- Dependency lockfile and dependency audit remain release-hardening work; installer signing requires a code-signing certificate. The interface uses system font fallbacks and does not require a remote font download.
 
 ## Technology
 
@@ -122,3 +122,8 @@ The component finder includes a read-only audit over the complete local catalog,
 ## Local library safety limits
 
 Resource imports are limited to 100 files per batch, 250 MB per file, and 1 GB total per batch. Library file operations resolve stored names inside the application's workspace library and reject path traversal values from a modified or damaged workspace manifest. Board images retain the stricter 25 MB limit. These safeguards reduce accidental oversized imports and prevent a tampered manifest from directing open/delete operations outside the library; they are not a substitute for operating-system account security or backups.
+
+
+## Responsive and offline interface notes
+
+The main workspace adapts its navigation, dashboard grids, and data tables to narrow windows and mobile-sized viewports. The base interface no longer downloads web fonts at runtime; it uses locally available system font fallbacks. The component and device catalogs remain local user-managed datasets, not a preloaded worldwide database.
