@@ -99,8 +99,19 @@
           "createdAt": {
             "type": "string",
             "format": "date-time"
+          },
+          "variant": {
+            "type": "string",
+            "maxLength": 120,
+            "description": "Optional user-entered board variant identifier."
+          },
+          "boardRevision": {
+            "type": "string",
+            "maxLength": 120,
+            "description": "Optional user-entered PCB revision identifier."
           }
-        }
+        },
+        "description": "Component records may include optional board variant and board revision fields. Missing values are valid for legacy exports."
       }
     }
   }

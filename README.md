@@ -107,3 +107,8 @@ The component finder can narrow the local catalog by manufacturer, exact device 
 ## Board variant and revision metadata for components
 
 Component records now include optional `variant` and `boardRevision` fields. Existing workspace records and legacy CSV files remain readable; missing values are normalized to empty strings. New CSV exports include both columns. Search includes these fields, and the finder can filter by exact recorded variant and board revision. Cross-reference cards display the recorded values for side-by-side inspection. Missing or different values are not interpreted as compatible; all metadata is user-entered and does not establish electrical compatibility.
+
+
+## Component import validation and duplicate identity
+
+Component import now validates optional `variant` and `boardRevision` values against the same length limits used by component editing. Duplicate detection uses one normalized identity key across existing workspace records and imported records: device, variant, board revision, part number, board location, and board side. Legacy records without variant or revision are treated as empty values, preserving backward compatibility. The JSON Schema documents both fields as optional so older catalog exports remain valid.
